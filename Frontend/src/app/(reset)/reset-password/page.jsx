@@ -46,7 +46,7 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="max-w-lg mt-40 mx-auto p-6 bg-white rounded-lg shadow ">
+    <div className="max-w-lg mt-16 md:mt-32 mx-4 sm:mx-auto p-4 sm:p-6 bg-white rounded-lg shadow ">
       <h1 className="text-xl font-bold mb-4">Đặt lại mật khẩu</h1>
       <form onSubmit={handleSubmit} className="space-y-4">
         <input

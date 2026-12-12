@@ -42,8 +42,8 @@ export default function ForgotPasswordPage() {
   };
   return (
     <div>
-      <NavButton back={true} classProp={"my-20 ml-20"} data={data} />
-      <div className="max-w-lg mx-auto p-6 bg-white rounded-lg shadow">
+      <NavButton back={true} classProp={"my-6 ml-4 md:my-12 md:ml-16"} data={data} />
+      <div className="max-w-lg mx-4 sm:mx-auto p-4 sm:p-6 bg-white rounded-lg shadow">
         <h1 className="text-xl font-bold mb-4">Quên mật khẩu</h1>
         <form onSubmit={handleSubmit} className="space-y-4">
           <input

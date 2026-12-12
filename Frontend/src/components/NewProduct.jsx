@@ -9,7 +9,7 @@ export default function NewProduct() {
   return (
     <div>
       <h2 className="text-main text-2xl font-bold mb-5">Sản phẩm mới</h2>
-      <div className="grid grid-cols-2 mdc:grid-cols-6 gap-4 mb-4">
+      <div className="grid grid-cols-1 mdc:grid-cols-6 gap-4 mb-4">
         <div className="hidden mdc:block mdc:col-span-1 bg-black">
           <Image
             src="https://theme.hstatic.net/200000796751/1001266995/14/home_coll_1_banner.jpg?v=91"
@@ -20,7 +20,7 @@ export default function NewProduct() {
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="product-content grid  grid-cols-2 smc:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 col-span-2 smc:col-span-3 md:col-span-5 gap-2">
+        <div className="product-content grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 col-span-1 mdc:col-span-5 gap-2">
           {products.slice(0, 10).map((product) => (
             <Link
               href={`/products/${product.id}`}

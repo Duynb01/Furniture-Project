@@ -175,7 +175,7 @@ export default function Search() {
     <div className="relative flex-1 min-w-0 max-w-xl mdc:max-w-[36rem]">
       {isOpen && (
         <div
-          className="fixed inset-0 top-[66px] bg-black/40 z-50"
+          className="fixed inset-0 top-[58px] mdc:top-[66px] bg-black/40 z-50"
           onClick={() => setIsOpen(false)}
         ></div>
       )}

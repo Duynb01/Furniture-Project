@@ -46,9 +46,9 @@ export default function VoucherTab() {
               !voucher.active ? "opacity-50 bg-gray-50" : "bg-white"
             }`}
           >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-4 min-w-0">
+                <div className="w-16 h-16 shrink-0 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
                   <Gift className="w-8 h-8 text-white" />
                 </div>
                 <div>
@@ -69,7 +69,7 @@ export default function VoucherTab() {
                   </div>
                 </div>
               </div>
-              <div className="text-right">
+              <div className="flex sm:block items-center justify-between sm:text-right">
                 <div className="text-2xl font-bold text-blue-600">
                   {voucher.type === "PERCENT"
                     ? `${voucher.discount}%`

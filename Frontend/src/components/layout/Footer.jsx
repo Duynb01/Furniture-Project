@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="bg-gray-100 text-gray-700 py-8 ">
       <div className="max-w-6xl mx-auto px-4">
         {/* Grid 3 cột */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 justify-items-center">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 justify-items-start md:justify-items-center">
           {/* Cột 1: Liên hệ */}
           <div>
             <h4 className="font-semibold mb-2">Liên hệ</h4>
