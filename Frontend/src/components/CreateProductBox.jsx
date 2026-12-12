@@ -81,7 +81,7 @@ export default function CreateProductBox({ onClick, fetchProduct }) {
   }, [preview]);
 
   return (
-    <div className=" bg-white p-6 rounded-lg shadow-md flex flex-col gap-4">
+    <div className=" bg-white p-4 sm:p-6 rounded-lg shadow-md flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-semibold ">Thêm sản phẩm</h2>
         <button type="button" onClick={onClick}>
@@ -177,7 +177,7 @@ export default function CreateProductBox({ onClick, fetchProduct }) {
 
         <button
           type="submit"
-          className="mt-4 mx-auto w-[20%] text-center bg-main text-white py-2 rounded hover:bg-discount"
+          className="mt-4 mx-auto w-full sm:w-auto px-6 text-center bg-main text-white py-2 rounded hover:bg-discount"
         >
           {isLoading ? (
             <div className="flex justify-center ">

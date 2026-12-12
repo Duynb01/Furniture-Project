@@ -88,6 +88,7 @@ export default function AdminDashboard() {
 
   const handleToTab = (tab) => {
     setActiveTab(tab);
+    setSidebarOpen(false);
     const { label } = menuItems.find((item) => item.id === tab);
     setTitle(label);
   };
@@ -135,6 +136,12 @@ export default function AdminDashboard() {
   return (
     <div className="wrap-content min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
       {/* Sidebar */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 z-[45] bg-black/40 lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        ></div>
+      )}
       <div
         className={`fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-2xl transform transition-transform duration-300 ease-in-out ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"

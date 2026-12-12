@@ -139,12 +139,12 @@ export default function ProductTab() {
           </button>
         </div>
         {isOpen && (
-          <div className="flex justify-center">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
             <div
-              className="fixed inset-0 bg-black/40 z-40"
+              className="absolute inset-0 bg-black/40"
               onClick={handleOffBox}
             ></div>
-            <div className="absolute z-50 w-[80%] -top-10">
+            <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-lg">
               {
                 <CreateProductBox
                   onClick={handleOffBox}
