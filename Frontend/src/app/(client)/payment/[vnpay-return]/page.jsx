@@ -46,9 +46,9 @@ export default function VNPayReturnPage() {
   }
 
   return (
-    <div className=" order-detail bg-white w-[60%]  pb-4 pt-14 mx-auto mt-14 ">
+    <div className=" order-detail bg-white w-[92%] md:w-[75%] xl:w-[60%] pb-4 pt-14 mx-auto mt-14 ">
       {/* Header */}
-      <div className="flex flex-col pb-10 items-center gap-2 font-semibold text-gray-900 ">
+      <div className="flex flex-col pb-10 px-4 text-center items-center gap-2 font-semibold text-gray-900 ">
         {dataPayment.message === "Thanh toán thành công" ? (
           <>
             <CircleCheckBig className="text-green-600 w-20 h-20" />
