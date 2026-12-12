@@ -22,7 +22,7 @@ export default function Banner() {
 
   return (
     <>
-      <div className="banner-content group relative w-full h-[20rem] sm:h-[24rem] md:h-[28rem] mdc:h-[30rem] lg:h-[33rem] rounded-md overflow-hidden">
+      <div className="banner-content group relative w-full aspect-[1920/750] lg:aspect-auto lg:h-[33rem] rounded-md overflow-hidden">
         <div className="picture absolute inset-0 w-full h-full">
           {images.map((image, i) => (
             <Image
@@ -38,7 +38,7 @@ export default function Banner() {
             />
           ))}
         </div>
-        <div className="nav-arrow absolute inset-0 flex items-center justify-between px-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+        <div className="nav-arrow absolute inset-0 flex items-center justify-between px-2 sm:px-4 z-20 opacity-80 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500">
           {arrows.map((arrow, i) => (
             <button
               key={i}
@@ -49,7 +49,7 @@ export default function Banner() {
                     : (prev - 1 + images.length) % images.length
                 )
               }
-              className="bg-main  text-white px-3 py-2 rounded-sm shadow font-bold text-xl"
+              className="bg-main text-white px-2 py-1 sm:px-3 sm:py-2 rounded-sm shadow font-bold text-base sm:text-xl"
             >
               {arrow.icon}
             </button>
@@ -60,7 +60,7 @@ export default function Banner() {
             <button
               key={i}
               onClick={() => setIndex(i)}
-              className={`w-3 h-3 rounded-full ${
+              className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full ${
                 i === index ? "bg-main scale-125" : "bg-[#928c8c]"
               } transition-all`}
             ></button>

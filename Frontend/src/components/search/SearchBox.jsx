@@ -204,9 +204,9 @@ export default function Search() {
         </button>
         {isOpen && (
           <>
-            <div className="search-modal absolute w-full h-[80vh] z-50 transform ">
+            <div className="search-modal fixed inset-x-0 top-[58px] bottom-0 mdc:absolute mdc:inset-auto mdc:top-full mdc:w-full mdc:h-[80vh] z-50">
               <div className="search-content p-1 bg-white h-full flex flex-col rounded-sm">
-                <div className="h-[70%] w-full flex-grow overflow-hidden">
+                <div className="flex-1 min-h-0 w-full flex flex-col">
                   <div className="flex justify-between items-center p-2">
                     <h4 className="font-bold">Lịch sử tìm kiếm</h4>
                     <button
@@ -216,7 +216,7 @@ export default function Search() {
                       Xoá tất cả
                     </button>
                   </div>
-                  <div className="search-history flex flex-col p-2 h-[28.5rem] overflow-y-scroll scrollbar-none">
+                  <div className="search-history flex flex-col p-2 flex-1 min-h-0 overflow-y-auto scrollbar-none">
                     <SearchContent
                       keyword={keyword}
                       loading={loading}
@@ -228,9 +228,9 @@ export default function Search() {
                     />
                   </div>
                 </div>
-                <div className="h-[30%] flex flex-col  max-h-full bg-white">
+                <div className="shrink-0 flex flex-col bg-white">
                   <h4 className="font-bold p-2">Tìm kiếm nổi bật</h4>
-                  <div className="grid grid-cols-4 grid-rows-2 flex-grow">
+                  <div className="grid grid-cols-4 gap-y-2 pb-2">
                     {trendSearch.map((item, i) => (
                       <div
                         key={i}
@@ -244,7 +244,7 @@ export default function Search() {
                           height={48}
                           className="w-12 h-12 object-cover rounded-sm"
                         />
-                        <span className="text-sm text-gray-500">
+                        <span className="text-xs sm:text-sm text-gray-500 text-center">
                           {item.name}
                         </span>
                       </div>
