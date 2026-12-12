@@ -172,7 +172,7 @@ export default function Search() {
     setIsOpen(false);
   };
   return (
-    <div className="max-w-xl relative">
+    <div className="relative flex-1 min-w-0 max-w-xl mdc:max-w-[36rem]">
       {isOpen && (
         <div
           className="fixed inset-0 top-[66px] bg-black/40 z-50"
@@ -181,7 +181,7 @@ export default function Search() {
       )}
       <div
         ref={searchBoxRef}
-        className=" relative w-[24rem] sm:w-[30rem]  mdc:w-[36rem]"
+        className="relative w-full"
       >
         <input
           ref={inputRef}
