@@ -18,6 +18,10 @@ async function bootstrap() {
     origin: process.env.FRONTEND_URL,
     credentials: true,
   });
+  // Tiền tố cho mọi route (VPS dùng API_PREFIX=api); để trống thì không có tiền tố
+  if (process.env.API_PREFIX) {
+    app.setGlobalPrefix(process.env.API_PREFIX);
+  }
   app.use(cookieParser());
   app.useGlobalPipes(
     new ValidationPipe({
