@@ -32,24 +32,38 @@ async function main() {
   const adminRole = await prisma.role.findUnique({
     where: { name: "ADMIN" },
   });
-  // Seed admin user (chỉ tạo nếu chưa có)
-  const adminEmail = "bduy0001@gmail.com";
-  const existingAdmin = await prisma.user.findUnique({
-    where: { email: adminEmail },
+  // Seed admin user: chỉ tạo khi DB chưa có admin nào.
+  // Email và mật khẩu lấy từ .env (ADMIN_EMAIL, ADMIN_PASSWORD), không ghi trong code.
+  if (!adminRole) {
+    throw new Error("Không tìm thấy role ADMIN");
+  }
+  const existingAdmin = await prisma.user.findFirst({
+    where: { roleId: adminRole.id },
   });
 
-  if (!existingAdmin && adminRole) {
-    const hashedPassword = await bcrypt.hash("123456789vd", 10);
-
-    await prisma.user.create({
-      data: {
-        name: "Admin",
-        email: adminEmail,
-        password: hashedPassword,
-        roleId: adminRole.id,
-      },
-    });
+  if (existingAdmin) {
+    console.log("Đã có tài khoản admin, bỏ qua bước tạo admin.");
+    return;
   }
+
+  const adminEmail = process.env.ADMIN_EMAIL;
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (!adminEmail || !adminPassword) {
+    throw new Error(
+      "Chưa có tài khoản admin. Thêm ADMIN_EMAIL và ADMIN_PASSWORD vào Backend/.env rồi chạy lại seed.",
+    );
+  }
+
+  const hashedPassword = await bcrypt.hash(adminPassword, 10);
+  await prisma.user.create({
+    data: {
+      name: "Admin",
+      email: adminEmail,
+      password: hashedPassword,
+      roleId: adminRole.id,
+    },
+  });
+  console.log(`Đã tạo tài khoản admin: ${adminEmail}`);
 }
 
 main()
