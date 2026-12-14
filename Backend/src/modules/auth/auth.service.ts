@@ -174,9 +174,6 @@ export class AuthService {
     const hashedToken = await bcrypt.hash(resetToken, 10);
     const expires = new Date(Date.now() + 15*60*1000)
 
-    console.log("Check ResetToken",resetToken);
-    console.log("Check ResetHashToken",hashedToken);
-
     await this.prisma.passwordResetToken.deleteMany({
       where: {userId: user.id}
     })

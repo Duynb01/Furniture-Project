@@ -1,4 +1,5 @@
 import { api } from "@/utils/wrapApi";
+import { refreshToken } from "@/utils/refreshToken";
 
 async function getProduct() {
   try {
@@ -59,7 +60,8 @@ async function createUrlImage(file) {
   formData.append("file", file);
   formData.append("folder", "myshop");
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/uploads`, {
+    // Gửi kèm cookie đăng nhập (API upload chỉ cho admin)
+    const res = await refreshToken(`${process.env.NEXT_PUBLIC_API_URL}/uploads`, {
       method: "POST",
       body: formData,
     });

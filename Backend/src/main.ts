@@ -5,7 +5,14 @@ import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import * as process from 'node:process';
 
+// Không chạy server khi thiếu secret JWT, tránh dùng secret mặc định ai cũng đoán được
+const REQUIRED_ENV = ['ACCESS_TOKEN_SECRET', 'REFRESH_TOKEN_SECRET'];
+
 async function bootstrap() {
+  const missing = REQUIRED_ENV.filter((key) => !process.env[key]);
+  if (missing.length) {
+    throw new Error(`Thiếu biến môi trường bắt buộc: ${missing.join(', ')}`);
+  }
   const app = await NestFactory.create(AppModule);
   app.enableCors({
     origin: process.env.FRONTEND_URL,
