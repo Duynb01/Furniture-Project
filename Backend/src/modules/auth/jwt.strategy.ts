@@ -13,7 +13,7 @@ export class JwtStrategy extends PassportStrategy(Strategy){
         (req: Request) => req?.cookies?.['access_token'], // đọc từ cookie
       ]),
       ignoreExpiration: false,
-      secretOrKey: process.env.ACCESS_TOKEN_SECRET || 'secretKey'
+      secretOrKey: process.env.ACCESS_TOKEN_SECRET as string, // kiểm tra tồn tại trong main.ts
     });
   }
   async validate(payload: any){
