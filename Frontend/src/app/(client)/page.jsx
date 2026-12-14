@@ -102,16 +102,18 @@ export default function Home() {
                 className="rounded-md overflow-hidden  w-full h-auto relative shadow-[0px_0px_10px_-5px_rgba(0,_0,_0,_0.1)] group"
               >
                 <Link href={`/room/${category.slug}`}>
-                  <Image
-                    src={category.img}
-                    width={350}
-                    height={250}
-                    className="group-hover:scale-110 transition-transform duration-500"
-                    alt={category.name}
-                  />
+                  <div className="overflow-hidden">
+                    <Image
+                      src={category.img}
+                      width={350}
+                      height={250}
+                      className="w-full aspect-[350/155] object-cover object-top group-hover:scale-110 transition-transform duration-500"
+                      alt={category.name}
+                    />
+                  </div>
 
-                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 flex flex-col items-center px-5 py-[10px] w-full">
-                    <h3 className="text-main font-bold text-[16px] mdx:text-[18px]">
+                  <div className="flex flex-col items-center px-3 py-[10px] w-full bg-white text-center">
+                    <h3 className="text-main font-bold text-[15px] md:text-[18px]">
                       {category.name}
                     </h3>
                     <p className="text-sm text-[#252A2B]">Xem ngay</p>
@@ -175,8 +177,8 @@ export default function Home() {
         </section>
         {/* Xu hướng */}
         <section className="home-trend">
-          <div className="trend-content flex items-center px-5 py-[15px] bg-[url('https://theme.hstatic.net/200000796751/1001266995/14/categorize_img.jpg?v=91')] bg-cover bg-no-repeat before:content-[''] before:bg-[rgba(0,0,0,0.35)] before:absolute before:w-full before:h-full before:left-0 before:top-0 relative">
-            <div className="text-white relative px-[15px] text-right w-1/6">
+          <div className="trend-content flex flex-col md:flex-row items-center gap-2 md:gap-0 px-3 md:px-5 py-[15px] bg-[url('https://theme.hstatic.net/200000796751/1001266995/14/categorize_img.jpg?v=91')] bg-cover bg-no-repeat before:content-[''] before:bg-[rgba(0,0,0,0.35)] before:absolute before:w-full before:h-full before:left-0 before:top-0 relative">
+            <div className="text-white relative px-[15px] w-full md:w-1/6 shrink-0 text-center md:text-right">
               <h3 className="text-lg font-bold mb-2">Xu hướng tìm kiếm</h3>
             </div>
             <div className="relative flex items-center justify-between px-[15px] w-full overflow-x-scroll scrollbar-none scroll-x-start ">

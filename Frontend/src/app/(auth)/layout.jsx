@@ -5,7 +5,7 @@ import SocialAccount from "@/components/SociaAccount";
 export default function AuthLayout({ children }) {
   return (
     <>
-      <div className="w-[30rem] mx-auto my-7 px-5 py-5 border rounded-sm flex flex-col">
+      <div className="w-[92%] max-w-[30rem] mx-auto my-7 px-4 sm:px-5 py-5 border rounded-sm flex flex-col">
         <a href={`/`}>
           <Image
             src="/logo.svg"

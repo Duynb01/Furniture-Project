@@ -80,8 +80,8 @@ export default function Review({ productId }) {
           <h4 className="text-sm font-medium mb-1">Đánh giá gần đây:</h4>
           {reviews.map((r, i) => (
             <div key={i} className="mb-2 p-2 border rounded-sm bg-gray-50">
-              <div className="flex justify-between">
-                <div className="flex items-center justify-between gap-3 mb-3">
+              <div className="flex flex-wrap justify-between gap-x-3">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-3">
                   <div className="flex items-center gap-1">
                     <User />
                     {r.user}
@@ -90,7 +90,7 @@ export default function Review({ productId }) {
                     {"★".repeat(r.rating) + "☆".repeat(5 - r.rating)}
                   </div>
                 </div>
-                <div>{formatDate(r.createdAt)}</div>
+                <div className="text-sm text-gray-500">{formatDate(r.createdAt)}</div>
               </div>
               <p className="text-sm text-gray-700">{r.content}</p>
             </div>

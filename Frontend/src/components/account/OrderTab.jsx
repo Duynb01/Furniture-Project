@@ -166,13 +166,13 @@ export default function OrderTab() {
                 key={order.id}
                 className="border rounded-lg p-4 hover:shadow-md transition-shadow"
               >
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center gap-3">
-                    <h3 className="font-semibold text-gray-900">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <h3 className="font-semibold text-gray-900 whitespace-nowrap">
                       {order.code}
                     </h3>
                     <div
-                      className={`flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(
+                      className={`flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap ${getStatusColor(
                         order.status
                       )}`}
                     >
@@ -180,7 +180,7 @@ export default function OrderTab() {
                       {getStatusText(order.status)}
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="text-left sm:text-right">
                     <div className="font-semibold text-gray-900">
                       {order.total.toLocaleString()}₫
                     </div>

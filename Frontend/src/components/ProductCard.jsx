@@ -41,7 +41,7 @@ export default function ProductCard({ product }) {
       </div>
 
       {/* Nội dung */}
-      <div className="px-[14px] py-[10px] flex flex-col items-center text-center">
+      <div className="px-2 sm:px-[14px] py-[10px] flex flex-col items-center text-center">
         <span className="uppercase text-xs text-label mb-1">
           <p>{product.supplier}</p>
         </span>
@@ -67,8 +67,10 @@ export default function ProductCard({ product }) {
           onClick={handleAddToCart}
           className="flex items-center justify-center text-[12px] font-bold rounded-full  border border-transparent cursor-pointer transition duration-300 ease-in-out hover:border-main"
         >
-          <span className="uppercase mx-4">Thêm vào giỏ</span>
-          <span className="flex items-center justify-center w-8 h-8 bg-main rounded-full">
+          <span className="uppercase mx-2 sm:mx-4 whitespace-nowrap text-[11px] sm:text-[12px]">
+            Thêm vào giỏ
+          </span>
+          <span className="flex items-center justify-center w-8 h-8 shrink-0 bg-main rounded-full">
             <FontAwesomeIcon icon={faCartPlus} className="w-5 h-5 text-white" />
           </span>
         </button>

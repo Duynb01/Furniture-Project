@@ -303,10 +303,13 @@ export default function OrderTab() {
         </div>
       </div>
       {isShowDetail && (
-        <div className=" w-full h-full">
-          <div className="overlay2" onClick={handleCloseOrderDetail}></div>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
+          <div
+            className="absolute inset-0 bg-black/50"
+            onClick={handleCloseOrderDetail}
+          ></div>
           {/* OrderDeteil */}
-          <div className="overlay-content w-full  md:w-[90%] mdc:w-[80%] xl:w-[60%]">
+          <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white p-3 sm:p-5 rounded shadow-lg">
             <div className="flex justify-between items-center mb-2">
               <h3 className="text-lg font-semibold">Chi tiết đơn hàng</h3>
               <button

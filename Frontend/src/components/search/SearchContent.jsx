@@ -71,7 +71,7 @@ export default function SearchContent({
               removeSearchKeyword(item);
               setHistory(getSearchHistory());
             }}
-            className="w-4 h-4 text-gray-400 hidden group-hover:block mr-3"
+            className="w-4 h-4 shrink-0 text-gray-400 block md:hidden md:group-hover:block mr-3"
           />
         </li>
       ))}

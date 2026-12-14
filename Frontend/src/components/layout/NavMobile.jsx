@@ -78,7 +78,7 @@ export default function NavMobile() {
       ></div>
 
       <div
-        className={`z-50 p-4 block bg-white mdc:hidden w-[40%] fixed inset-0 transform transition-transform duration-300 ease-in-out overflow-y-auto scrollbar-none ${
+        className={`z-50 p-4 block bg-white mdc:hidden w-[80%] max-w-xs fixed inset-y-0 left-0 transform transition-transform duration-300 ease-in-out overflow-y-auto scrollbar-none ${
           isMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -97,7 +97,7 @@ export default function NavMobile() {
             />
             <span className="">FNS</span>
           </Link>
-          <button onClick={onShowMenu}>
+          <button onClick={onShowMenu} className="shrink-0 p-1">
             <X className="w-6 h-6" />
           </button>
         </div>
@@ -119,6 +119,7 @@ export default function NavMobile() {
                 >
                   <Link
                     href={`/products/category/${category.slug}`}
+                    onClick={() => setIsMenuOpen(false)}
                     className=" text-main font-bold text-md flex items-center justify-between"
                   >
                     {category.name}

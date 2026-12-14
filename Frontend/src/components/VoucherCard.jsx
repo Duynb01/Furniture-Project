@@ -38,16 +38,16 @@ export default function VoucherCard({ voucher, initialClaimed = false }) {
   return (
     <div className="min-w-[50%] px-[7px] xl:min-w-[25%] ">
       <div className="voucher-content flex bg-[#fdf0d1] rounded-xl">
-        <div className="p-[10px]">
+        <div className="p-[10px] shrink-0">
           <Image
             src="/voucher/voucher_1_img.svg"
             width={117}
             height={106}
-            className="rounded-lg bg-[#121211] p-[10px]"
+            className="w-[84px] sm:w-[117px] h-auto rounded-lg bg-[#121211] p-[10px]"
             alt="Voucher 1"
           />
         </div>
-        <div className="w-full p-[10px]">
+        <div className="flex-1 min-w-0 p-[10px]">
           <div className="pb-3">
             <h4 className="font-bold text-sm">{voucher.name}</h4>
           </div>
@@ -55,14 +55,14 @@ export default function VoucherCard({ voucher, initialClaimed = false }) {
             <p>
               Mã: <span className="font-bold text-[11px] uppercase">{voucher.code}</span>
             </p>
-            <div className="flex items-center justify-between ">
+            <div className="flex flex-wrap items-center justify-between gap-1">
               <span>HSD: {formatExpiryDate(voucher.expiryDate)}</span>
               <button
                 onClick={onClickSave}
                 disabled={loading || isClaimed}
                 className={` ${
                   isClaimed ? 'bg-[#929191] pointer-events-none' : 'bg-main'
-                } px-2 py-1 text-white uppercase rounded-full`}
+                } px-2 py-1 text-white uppercase rounded-full shrink-0 whitespace-nowrap`}
               >
                 {loading ? (
                   <div className="flex items-center gap-1">

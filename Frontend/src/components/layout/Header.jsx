@@ -23,9 +23,9 @@ export default function Header() {
   };
 
   return (
-    <header className="shadow-sm top-0 z-40 bg-main w-screen fixed max-h-[118px]">
-      <div className="max-w-7xl mx-auto  py-2 flex items-center justify-around mdc:justify-around xl:justify-between gap-4">
-        <div className="mdc:hidden relative z-50">
+    <header className="shadow-sm top-0 z-40 bg-main w-full fixed">
+      <div className="max-w-7xl mx-auto px-3 py-2 flex items-center justify-between gap-3 mdc:gap-4">
+        <div className="mdc:hidden relative z-50 shrink-0">
           <NavMobile />
         </div>
         {/* Logo */}
@@ -48,7 +48,7 @@ export default function Header() {
         <Search />
 
         {/* Icons */}
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-6 shrink-0">
           <button
             onClick={routerCart}
             className="flex flex-col items-center text-sm text-white hover:cursor-pointer active:text-black"

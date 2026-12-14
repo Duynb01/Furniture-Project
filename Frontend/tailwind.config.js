@@ -11,8 +11,8 @@ module.exports = {
         price: "var(--price-color)",
       },
       screens: {
+        // Breakpoint riêng duy nhất: header/nav chuyển sang giao diện desktop.
         mdc: "991px",
-        smc: "576px",
       },
       keyframes: {
         pulseSmall: {

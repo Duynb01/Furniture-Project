@@ -38,3 +38,6 @@ yarn-error.log*
 *.sw?
 .DS_Store
 Thumbs.db
+
+# Tài liệu review nội bộ, không đưa lên Git
+/docs/

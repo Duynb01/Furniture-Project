@@ -104,7 +104,7 @@ export default function OrderPage() {
   return (
     <div className=" order-detail bg-white md:w-[80%] xl:w-[60%]  pb-4 pt-14 mx-auto ">
       {/* Header */}
-      <div className="flex flex-col pb-10 items-center gap-2 font-semibold text-gray-900 ">
+      <div className="flex flex-col pb-10 px-4 text-center items-center gap-2 font-semibold text-gray-900 ">
         <CircleCheckBig className="text-green-600 w-20 h-20" />
         <p className="font-bold text-2xl">Đặt hàng thành công!</p>
         <p className="font-medium text-sm">Mã đơn hàng: {dataOrder.code}</p>
@@ -117,48 +117,48 @@ export default function OrderPage() {
         <p className="px-5 py-2 font-medium text-[1.25rem] bg-blue-100 ">
           Thông tin đơn hàng
         </p>
-        <div className="px-5 py-4">
-          <table className="border-collapse border border-gray-300 text-left">
+        <div className="px-3 sm:px-5 py-4 overflow-x-auto">
+          <table className="w-full border-collapse border border-gray-300 text-left text-sm sm:text-base">
             <tbody>
               <tr>
-                <th className="border px-4 py-3 bg-gray-100 whitespace-nowrap">
+                <th className="border px-3 sm:px-4 py-3 bg-gray-100 whitespace-nowrap">
                   Người nhận
                 </th>
-                <td className="border px-4 py-3 w-full">
+                <td className="border px-3 sm:px-4 py-3 w-full">
                   {dataOrder.shippingInfo?.name || "Chưa cập nhật"}
                 </td>
               </tr>
               <tr>
-                <th className="border px-4 py-3 bg-gray-100 whitespace-nowrap">
+                <th className="border px-3 sm:px-4 py-3 bg-gray-100 whitespace-nowrap">
                   Số điện thoại
                 </th>
-                <td className="border px-4 py-3 w-full">
+                <td className="border px-3 sm:px-4 py-3 w-full">
                   {dataOrder.shippingInfo?.phone || "Chưa cập nhật"}
                 </td>
               </tr>
               <tr>
-                <th className="border px-4 py-3 bg-gray-100 whitespace-nowrap">
+                <th className="border px-3 sm:px-4 py-3 bg-gray-100 whitespace-nowrap">
                   Địa chỉ
                 </th>
-                <td className="border px-4 py-3 w-full">
+                <td className="border px-3 sm:px-4 py-3 w-full">
                   {dataOrder.shippingInfo?.address || "Chưa cập nhật"}
                 </td>
               </tr>
               <tr>
-                <th className="border px-4 py-3 bg-gray-100 whitespace-nowrap">
+                <th className="border px-3 sm:px-4 py-3 bg-gray-100 whitespace-nowrap">
                   Ghi chú
                 </th>
-                <td className="border px-4 py-3 w-full">
+                <td className="border px-3 sm:px-4 py-3 w-full">
                   {dataOrder.shippingInfo?.note || "Chưa cập nhật"}
                 </td>
               </tr>
               <tr>
-                <th className="border px-4 py-3 bg-gray-100 whitespace-nowrap">
+                <th className="border px-3 sm:px-4 py-3 bg-gray-100 whitespace-nowrap">
                   Trạng thái đơn hàng
                 </th>
                 <td className="border px-4 py-3 ">
                   <div
-                    className={`max-w-[50%] md:max-w-[45%] lg:max-w-[30%] flex items-center justify-center gap-2 px-5 py-1 rounded-sm text-md font-medium ${getStatusColor(
+                    className={`w-fit whitespace-nowrap flex items-center justify-center gap-2 px-3 sm:px-5 py-1 rounded-sm text-md font-medium ${getStatusColor(
                       dataOrder.status
                     )}`}
                   >
@@ -168,10 +168,10 @@ export default function OrderPage() {
                 </td>
               </tr>
               <tr>
-                <th className="border px-4 py-3 bg-gray-100">
+                <th className="border px-3 sm:px-4 py-3 bg-gray-100 min-w-[120px]">
                   Phương thức thanh toán
                 </th>
-                <td className="border px-4 py-3 w-full">
+                <td className="border px-3 sm:px-4 py-3 w-full">
                   {dataOrder?.Payment?.method === "cod"
                     ? "Thanh toán khi nhận hàng (COD)"
                     : "Thanh toán VNPay"}
@@ -187,8 +187,8 @@ export default function OrderPage() {
           <p>Chi tiết sản phẩm</p>
           <p>{dataOrder.items?.length || 0} sản phẩm</p>
         </div>
-        <div className="px-5 py-4">
-          <table className="min-w-full border border-gray-300 bg-white table-auto">
+        <div className="px-3 sm:px-5 py-4 overflow-x-auto">
+          <table className="min-w-full border border-gray-300 bg-white table-auto text-sm sm:text-base">
             <thead className="bg-slate-100 text-black">
               <tr>
                 <th className="px-4 py-2 ">Sản phẩm</th>
@@ -202,23 +202,25 @@ export default function OrderPage() {
               {Array.isArray(dataOrder.items) &&
                 dataOrder.items.map((item, i) => (
                   <tr key={i}>
-                    <td className="border border-gray-300 px-4 py-2 text-center flex items-center gap-1">
-                      <Image
-                        width={64}
-                        height={64}
-                        src={item.url}
-                        alt={item.name}
-                        className="w-16 h-16 rounded object-cover"
-                      />
-                      <p>{item.name}</p>
+                    <td className="border border-gray-300 px-2 sm:px-4 py-2">
+                      <div className="flex items-center gap-2 min-w-[180px] text-left">
+                        <Image
+                          width={64}
+                          height={64}
+                          src={item.url}
+                          alt={item.name}
+                          className="w-12 h-12 sm:w-16 sm:h-16 shrink-0 rounded object-cover"
+                        />
+                        <p>{item.name}</p>
+                      </div>
                     </td>
-                    <td className="border border-gray-300 px-4 py-2 text-center">
+                    <td className="border border-gray-300 px-2 sm:px-4 py-2 text-center whitespace-nowrap">
                       {formatPrice(item.price)}
                     </td>
                     <td className="border border-gray-300 px-4 py-2 text-center">
                       {item.quantity}
                     </td>
-                    <td className="border border-gray-300 px-4 py-2 text-center">
+                    <td className="border border-gray-300 px-2 sm:px-4 py-2 text-center whitespace-nowrap">
                       {formatPrice(item.price * item.quantity)}
                     </td>
                   </tr>
@@ -232,7 +234,7 @@ export default function OrderPage() {
                 >
                   Tổng tiền
                 </td>
-                <td className="border border-gray-300 px-4 py-2 text-center">
+                <td className="border border-gray-300 px-2 sm:px-4 py-2 text-center whitespace-nowrap">
                   {formatPrice(calculatePrice(dataOrder.items))}
                 </td>
               </tr>
@@ -245,29 +247,29 @@ export default function OrderPage() {
         <p className="px-5 py-2 font-medium text-[1.25rem] bg-blue-100 ">
           Tổng quan đơn hàng
         </p>
-        <div className="px-5 py-4">
-          <table className="border-collapse border border-gray-300 text-left">
+        <div className="px-3 sm:px-5 py-4 overflow-x-auto">
+          <table className="w-full border-collapse border border-gray-300 text-left text-sm sm:text-base">
             <tbody>
               <tr>
-                <th className="border px-4 py-3 bg-gray-100 whitespace-nowrap">
+                <th className="border px-3 sm:px-4 py-3 bg-gray-100 whitespace-nowrap">
                   Tổng tiền sản phẩm
                 </th>
-                <td className="border px-4 py-3 w-full">
+                <td className="border px-3 sm:px-4 py-3 w-full">
                   {formatPrice(calculatePrice(dataOrder.items))}
                 </td>
               </tr>
               <tr>
-                <th className="border px-4 py-3 bg-gray-100 whitespace-nowrap">
+                <th className="border px-3 sm:px-4 py-3 bg-gray-100 whitespace-nowrap">
                   Voucher
                 </th>
-                <td className="border px-4 py-3 w-full">-{infoVoucher}</td>
+                <td className="border px-3 sm:px-4 py-3 w-full">-{infoVoucher}</td>
               </tr>
 
               <tr>
-                <th className="border px-4 py-3 bg-gray-100">
+                <th className="border px-3 sm:px-4 py-3 bg-gray-100 min-w-[120px]">
                   Tổng tiền thanh toán
                 </th>
-                <td className="border px-4 py-3 w-full">
+                <td className="border px-3 sm:px-4 py-3 w-full">
                   {dataOrder?.total?.toLocaleString()}₫
                 </td>
               </tr>
