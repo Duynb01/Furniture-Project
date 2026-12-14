@@ -25,7 +25,8 @@ export default function BaseLayout({ children }) {
           getCategory(),
           getVoucher(),
         ]);
-        if (products) dispatch(setProduct(products));
+        // Phía khách chỉ hiển thị sản phẩm đang bật (admin tự lấy danh sách riêng)
+        if (products) dispatch(setProduct(products.filter((p) => p.active)));
         if (categories) dispatch(setCategory(categories));
         if (vouchers) dispatch(setVouchers(vouchers));
       } catch (error) {
